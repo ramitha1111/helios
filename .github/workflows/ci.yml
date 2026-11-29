@@ -72,6 +72,14 @@ jobs:
         run: |
           conda install -y -c conda-forge gcc gxx
 
+      - name: Cache pip dependencies
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('pyproject.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
       - name: Install Helios
         run: |
           python -m pip install -v .
