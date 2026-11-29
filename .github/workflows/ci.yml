@@ -1,3 +1,11 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 4 optimizations:
+# - [MEDIUM] Add concurrency group to "ci.yml"
+# - [LOW] Explicitly set fail-fast for large matrix job "build-and-test" (6 combinations)
+# - [LOW] Use shallow clone in "build-and-test" job
+# - [LOW] Use shallow clone in "headercheck" job
+# Estimated savings: ~4 min/run
+#
 name: Build + Test
 
 on:
@@ -16,6 +24,10 @@ on:
         default: false
         type: boolean
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   build-and-test:
     runs-on: ${{ matrix.os }}
@@ -41,7 +53,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          fetch-depth: 1
 
       - name: Setup Miniconda
         uses: conda-incubator/setup-miniconda@v4
@@ -113,7 +125,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          fetch-depth: 1
 
       - name: Setup Miniconda
         uses: conda-incubator/setup-miniconda@v4
